@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hook Rowley — Fair or Faire podcast hub, performer portfolio, and pirate preacher storytelling home."
+    />
+    <title>Hook Rowley | Fair or Faire</title>
+    <style>
+      :root {
+        --bg: #0b1320;
+        --bg-elevated: #121d2d;
+        --bg-card: #162337;
+        --text: #f4f1e8;
+        --muted: #c8c2b3;
+        --accent: #d8aa3d;
+        --accent-strong: #f0bf50;
+        --danger: #ff6d6d;
+        --success: #70db9f;
+        --border: #2d3f59;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 1rem;
+        line-height: 1.65;
+        background: radial-gradient(circle at top, #15263f 0%, var(--bg) 55%);
+        color: var(--text);
+      }
+
+      a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--accent-strong);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: min(1100px, 92%);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(11, 19, 32, 0.93);
+        backdrop-filter: blur(5px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 0;
+      }
+
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      nav a {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      nav a:hover,
+      nav a[aria-current="true"] {
+        color: var(--accent-strong);
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 6vw, 4rem);
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 0.75rem;
+      }
+
+      .lede {
+        color: var(--muted);
+        max-width: 65ch;
+      }
+
+      .hero {
+        padding-top: 6rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.15rem;
+        color: var(--accent-strong);
+        letter-spacing: 0.04em;
+      }
+
+      .hero-quote {
+        font-style: italic;
+        color: var(--muted);
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+
+      .btn {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #1c1406;
+        padding: 0.7rem 1.1rem;
+        border-radius: 0.45rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.18s ease, background-color 0.18s ease;
+      }
+
+      .btn:hover {
+        background: var(--accent-strong);
+        transform: scale(1.02);
+      }
+
+      .btn.secondary {
+        background: transparent;
+        color: var(--text);
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        background: var(--bg-card);
+        border-radius: 0.7rem;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+
+      .timeline h3,
+      .story-card h3 {
+        margin-bottom: 0.5rem;
+      }
+
+      .resume-list {
+        padding-left: 1.2rem;
+        margin: 0;
+      }
+
+      .resume-list li {
+        margin-bottom: 0.45rem;
+      }
+
+      .player-wrap {
+        margin: 1.2rem 0;
+        padding: 1rem;
+        border-radius: 0.7rem;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+      }
+
+      audio {
+        width: 100%;
+      }
+
+      .episode {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .episode.active {
+        border-color: var(--accent);
+        background: #202f45;
+      }
+
+      .story-extra {
+        display: none;
+        margin-top: 0.7rem;
+        color: var(--muted);
+      }
+
+      .story-extra.open {
+        display: block;
+      }
+
+      form {
+        display: grid;
+        gap: 0.8rem;
+      }
+
+      label {
+        font-weight: 600;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.65rem;
+        border-radius: 0.45rem;
+        border: 1px solid var(--border);
+        background: #0f1a2b;
+        color: var(--text);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .form-message {
+        min-height: 1.4rem;
+        font-weight: 600;
+      }
+
+      .error {
+        color: var(--danger);
+      }
+
+      .success {
+        color: var(--success);
+      }
+
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0 2.5rem;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 0.8rem;
+      }
+
+      .back-top {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .back-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (min-width: 768px) {
+        body {
+          font-size: 1.05rem;
+        }
+
+        .about-grid,
+        .resume-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .timeline-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .podcast-grid,
+        .stories-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="#hero" class="brand">Hook Rowley</a>
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#podcast">Podcast</a></li>
+            <li><a href="#stories">Logbook</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="container">
+          <h1>Hook Rowley</h1>
+          <p class="hero-subtitle">Pirate Preacher · Storyworker · Faire Activist</p>
+          <p class="lede">
+            A performer, writer, and signal-fire starter helping one man create the magic that whole
+            communities carry forward.
+          </p>
+          <p class="hero-quote">“One man lit the lantern. The village kept it burning.”</p>
+          <div class="btn-row">
+            <a href="#podcast" class="btn">Listen to Fair or Faire</a>
+            <a href="#contact" class="btn secondary">Book Hook</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2>From Pulpit to Portside</h2>
+          <div class="grid timeline-grid">
+            <article class="card timeline">
+              <h3>Youth Pastor</h3>
+              <p>
+                I started in sneakers and sermons, preaching to concrete walls and restless teenagers.
+                I loved the gospel, but the costume got tighter every year.
+              </p>
+            </article>
+            <article class="card timeline">
+              <h3>Pirate Preacher</h3>
+              <p>
+                At a dusty faire I found a language made of salt and laughter. The Bible started
+                sounding like a captain’s log, and somehow, the truth rang clearer.
+              </p>
+            </article>
+            <article class="card timeline">
+              <h3>Faire Activist</h3>
+              <p>
+                They didn’t just fire me. They erased my crew, one by one. So I set sail with the
+                stories instead—and now the magic belongs to the people.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="resume">
+        <div class="container grid resume-grid">
+          <article class="card">
+            <h2>Highlights</h2>
+            <ul class="resume-list">
+              <li>8+ Arizona ren faire seasons across stage, street, and campfire circles.</li>
+              <li>Live character performances blending comedy, devotion, and audience improv.</li>
+              <li>Keynote speaker for faith-adjacent communities navigating change and identity.</li>
+              <li>Consistent short-form storytelling content with a loyal myth-minded following.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h2>Skills & Offerings</h2>
+            <ul class="resume-list">
+              <li>Festival MC and narrative host.</li>
+              <li>Character acting and immersive role-play facilitation.</li>
+              <li>Podcast guesting and panel moderation.</li>
+              <li>Community-building workshops and creative coaching.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="podcast">
+        <div class="container">
+          <h2>Fair or Faire Podcast</h2>
+          <p class="lede">
+            A weekly logbook from the borderlands of faith, fandom, and renaissance rebellion.
+          </p>
+          <div class="player-wrap">
+            <!-- Replace with real podcast feed audio URLs when available. -->
+            <audio id="podcast-player" controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <div id="episodes" class="grid podcast-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="stories">
+        <div class="container">
+          <h2>Captain’s Logbook</h2>
+          <div class="grid stories-grid">
+            <article class="card story-card">
+              <h3>The Lantern Tax</h3>
+              <p>They said my light was too loud for polite religion.</p>
+              <button class="btn secondary story-toggle" type="button">Read more</button>
+              <p class="story-extra">
+                So I paid the tax in stories, one by one, until strangers started bringing their own
+                fire. Turns out truth spreads faster when it sings.
+              </p>
+            </article>
+            <article class="card story-card">
+              <h3>Dockside Benediction</h3>
+              <p>A violinist asked for prayer behind a turkey leg stand.</p>
+              <button class="btn secondary story-toggle" type="button">Read more</button>
+              <p class="story-extra">
+                We blessed each other with greasy hands and cracked voices. By sunset, half the lane
+                was humming the same chorus without knowing the words.
+              </p>
+            </article>
+            <article class="card story-card">
+              <h3>The Crew List</h3>
+              <p>When they erased names, I wrote them in the margins.</p>
+              <button class="btn secondary story-toggle" type="button">Read more</button>
+              <p class="story-extra">
+                Margins became maps. Maps became gatherings. Gatherings became a fleet nobody could
+                officially approve, which made it holy enough for me.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container grid about-grid">
+          <article>
+            <h2>Book Hook</h2>
+            <p class="lede">
+              Invite Hook for stage hosting, story-driven workshops, podcast collaborations, and
+              mythic community events that leave people braver than they arrived.
+            </p>
+            <!-- Add future portrait / press image here with real src and descriptive alt text. -->
+            <img
+              src="https://images.unsplash.com/photo-1494256997604-768d1f608cac?auto=format&fit=crop&w=900&q=80"
+              alt="Lantern glowing on old ship timber in the dark"
+              style="width: 100%; max-width: 480px; border-radius: 0.7rem; border: 1px solid var(--border);"
+            />
+          </article>
+
+          <article class="card">
+            <h3>Contact / Booking Form</h3>
+            <form id="contact-form" novalidate>
+              <div>
+                <label for="name">Name *</label>
+                <input id="name" name="name" required />
+              </div>
+              <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div>
+                <label for="inquiry-type">Inquiry Type</label>
+                <select id="inquiry-type" name="inquiryType">
+                  <option value="Collab">Collab</option>
+                  <option value="Booking">Booking</option>
+                  <option value="Press">Press</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button class="btn" type="submit">Prepare Message</button>
+              <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>You can fire a man, not his magic.</p>
+        <div class="footer-links" aria-label="Social links">
+          <a href="#" aria-label="TikTok">[TikTok]</a>
+          <a href="#" aria-label="Instagram">[Instagram]</a>
+          <a href="#" aria-label="YouTube">[YouTube]</a>
+          <a href="mailto:hook@example.com" aria-label="Email">[Email]</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="btn back-top" id="back-top" type="button">Back to top</button>
+
+    <script>
+      const episodes = [
+        {
+          title: "Episode 01: Fired, Not Finished",
+          description: "Hook unpacks losing the stage and finding a louder calling in the crowd.",
+          src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        },
+        {
+          title: "Episode 02: The Turkey Leg Theology",
+          description: "On ritual, humor, and why parking-lot prayers still count.",
+          src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+        },
+        {
+          title: "Episode 03: Build the Fleet",
+          description: "How creators survive gatekeepers and rebuild community from scratch.",
+          src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+        }
+      ];
+
+      const player = document.getElementById("podcast-player");
+      const episodesContainer = document.getElementById("episodes");
+
+      function renderEpisodes(activeIndex = 0) {
+        episodesContainer.innerHTML = "";
+        episodes.forEach((episode, index) => {
+          const card = document.createElement("article");
+          card.className = `card episode ${index === activeIndex ? "active" : ""}`;
+          card.innerHTML = `
+            <h3>${episode.title}</h3>
+            <p>${episode.description}</p>
+            <button class="btn" type="button" data-index="${index}">Play</button>
+          `;
+          episodesContainer.appendChild(card);
+        });
+      }
+
+      renderEpisodes();
+
+      episodesContainer.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-index]");
+        if (!button) return;
+
+        const idx = Number(button.dataset.index);
+        const selected = episodes[idx];
+        player.src = selected.src;
+        player.play();
+        renderEpisodes(idx);
+      });
+
+      document.querySelectorAll('a[href^="#"], .btn[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const targetId = link.getAttribute("href");
+          if (!targetId || targetId === "#") return;
+          const targetEl = document.querySelector(targetId);
+          if (!targetEl) return;
+          event.preventDefault();
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.querySelectorAll(".story-toggle").forEach((button) => {
+        button.addEventListener("click", () => {
+          const extra = button.nextElementSibling;
+          extra.classList.toggle("open");
+          button.textContent = extra.classList.contains("open") ? "Show less" : "Read more";
+        });
+      });
+
+      const form = document.getElementById("contact-form");
+      const formMessage = document.getElementById("form-message");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        formMessage.classList.remove("error", "success");
+
+        if (!name || !email || !message) {
+          formMessage.textContent = "All starred fields are required before we hoist sail.";
+          formMessage.classList.add("error");
+          return;
+        }
+
+        formMessage.textContent = "Message ready to send! Hook's crew will reply soon.";
+        formMessage.classList.add("success");
+      });
+
+      const backTop = document.getElementById("back-top");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+          backTop.classList.add("visible");
+        } else {
+          backTop.classList.remove("visible");
+        }
+      });
+
+      backTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
